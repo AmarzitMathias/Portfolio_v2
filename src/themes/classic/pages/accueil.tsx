@@ -1,24 +1,17 @@
-import { presentation } from '../../../data'
 import SkillsSection from '../components/SkillsSection'
 import ProjectsSection from '../components/ProjectsSection'
+import Hero from '../components/Hero'
 function AccueilClassic() {
     return (
         <>
             <title>Accueil</title>
-            <div>
-                <h1>{presentation.name}</h1>
-                <h2>{presentation.title}</h2>
-                <p>{presentation.description}</p>
-                <div>
-                    <a href={presentation.links.github}>GitHub</a>
-                    <a href={presentation.links.linkedin}>LinkedIn</a>
-                    <a href={presentation.links.cv}>CV</a>
-                </div>
-
+            {/* Conteneur de la page : largeur max centrée + marges sur les côtés (px),
+                plus larges sur les grands écrans. gap = espace entre les sections. */}
+            <main className="mx-auto flex max-w-6xl flex-col gap-12 px-4 pb-16 sm:px-6">
+                <Hero />
                 <SkillsSection />
-
                 <ProjectsSection />
-            </div>
+            </main>
         </>
     )
 }
