@@ -3,6 +3,7 @@ import type { SkillCardKey, SkillGroup } from './SkillCard'
 
 import { skills } from '../../../data'
 import SkillCard from './SkillCard'
+import SectionTitle from './SectionTitle'
 
 const SKILL_CARDS: Record<SkillCardKey, SkillCategory[]> = {
     Frontend: ['Frontend', 'Design'],
@@ -41,7 +42,7 @@ const CARDS: SkillCardKey[] = ['Frontend', 'Backend', 'Tools']
 function SkillsSection() {
     return (
         <section className="flex flex-col gap-8" id="competences">
-            <h2 className="text-3xl font-extrabold">Compétences</h2>
+            <SectionTitle>Compétences</SectionTitle>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 {CARDS.map((card) => (
                     <SkillCard
