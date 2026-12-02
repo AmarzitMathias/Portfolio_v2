@@ -1,1 +1,46 @@
 @import 'tailwindcss';
+
+/* « dark: » s'active quand <html> porte la classe .dark (posée par le script de index.html / le bouton) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Couleurs nommées par rôle : valeurs de la variante claire.
+   Chaque --color-<rôle> génère bg-<rôle>, text-<rôle>, border-<rôle>… */
+@theme {
+    --color-page: #f7f8fb; /* fond de la page */
+    --color-card: #ffffff; /* fond des cartes */
+    --color-line: #e1e4ec; /* bordures */
+    --color-text: #171b26; /* texte principal */
+    --color-muted: #5b6272; /* texte secondaire */
+    --color-chip: #f1f3f8; /* fond des pastilles */
+
+    /* Une couleur par carte de compétences + sa version douce (fond du badge) */
+    --color-frontend: #c2570c;
+    --color-frontend-soft: #fdebdc;
+    --color-backend: #15803d;
+    --color-backend-soft: #dcf3e4;
+    --color-tools: #7c3aed;
+    --color-tools-soft: #ece3fe;
+}
+
+/* Variante sombre : mêmes variables, autres valeurs. Aucun composant ne change. */
+.dark {
+    --color-page: #141824;
+    --color-card: #1b2030;
+    --color-line: #2b3245;
+    --color-text: #eef0f6;
+    --color-muted: #a3aabb;
+    --color-chip: #232a3c;
+
+    --color-frontend: #fdba74;
+    --color-frontend-soft: #4a2611;
+    --color-backend: #6ee7a0;
+    --color-backend-soft: #123826;
+    --color-tools: #c4a5fd;
+    --color-tools-soft: #33215e;
+}
+
+/* Fond et texte de base de toute la page */
+body {
+    background-color: var(--color-page);
+    color: var(--color-text);
+}

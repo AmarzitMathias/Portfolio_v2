@@ -14,7 +14,11 @@ function Project() {
         <div>
             <h1>{project.title}</h1>
             <p>{project.detailedDescription}</p>
-            <img src={project.image} alt={project.title} />
+            <img
+                src={project.image}
+                alt={project.title}
+                className="w-full max-w-3xl rounded-lg object-cover"
+            />
             <p>Technologies: {project.skills.join(', ')}</p>
 
             {project.links.website && (

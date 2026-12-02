@@ -17,7 +17,11 @@ function AccueilClassic() {
                 <ul>
                     {skills.map((skill) => (
                         <li key={skill.name}>
-                            <img src={skill.icon} alt={skill.name} />
+                            <img
+                                src={skill.icon}
+                                alt=""
+                                className="inline-block size-6 object-contain"
+                            />
                             {skill.name} - {skill.category}
                         </li>
                     ))}
