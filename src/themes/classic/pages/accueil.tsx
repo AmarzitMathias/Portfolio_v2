@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
-import { presentation, skills, projects } from '../../../data'
+import { presentation, projects } from '../../../data'
+import SkillsSection from '../components/SkillsSection'
 function AccueilClassic() {
     return (
         <>
@@ -14,18 +15,7 @@ function AccueilClassic() {
                     <a href={presentation.links.cv}>CV</a>
                 </div>
                 <h3>Skills</h3>
-                <ul>
-                    {skills.map((skill) => (
-                        <li key={skill.name}>
-                            <img
-                                src={skill.icon}
-                                alt=""
-                                className="inline-block size-6 object-contain"
-                            />
-                            {skill.name} - {skill.category}
-                        </li>
-                    ))}
-                </ul>
+                <SkillsSection />
                 <h3>Projects</h3>
                 <ul>
                     {projects.map((project) => (
