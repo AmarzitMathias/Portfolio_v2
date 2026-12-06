@@ -32,7 +32,7 @@ function Navbar() {
         setMenuOpen(false)
     }
 
-    // Si clique sur Accueil: Ferme le menu mobile et remonte en haut de la page 
+    // Si clique sur Accueil: Ferme le menu mobile et remonte en haut de la page
     // Sinon, le menu reste ouvert et si même page alors on ne remonte pas en haut de la page
     function goHome() {
         closeMenu()
