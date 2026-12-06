@@ -44,3 +44,14 @@ body {
     background-color: var(--color-page);
     color: var(--color-text);
 }
+
+/* Ancres (#competences…) : décalage pour que la navbar fixe ne cache pas le titre,
+   et défilement doux sauf si le visiteur a désactivé les animations */
+html {
+    scroll-padding-top: 5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
