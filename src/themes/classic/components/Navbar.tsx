@@ -21,7 +21,6 @@ const linkClasses =
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false)
-    const [submenuOpen, setSubmenuOpen] = useState(false)
 
     // Permet d'ouvrir ou de fermer le menu mobile (au clic sur le bouton hamburger)
     function toggleMenu() {
@@ -33,12 +32,11 @@ function Navbar() {
         setMenuOpen(false)
     }
 
-    // Même principe pour le sous-menu « Accueil » (grand écran) : on ouvre / ferme au clic sur le bouton, et on ferme si on clique sur un lien.
-    function toggleSubmenu() {
-        setSubmenuOpen(!submenuOpen)
-    }
-    function closeSubmenu() {
-        setSubmenuOpen(false)
+    // Si clique sur Accueil: Ferme le menu mobile et remonte en haut de la page 
+    // Sinon, le menu reste ouvert et si même page alors on ne remonte pas en haut de la page
+    function goHome() {
+        closeMenu()
+        window.scrollTo({ top: 0 })
     }
 
     return (
@@ -54,42 +52,35 @@ function Navbar() {
                     {initials}
                 </a>
 
-                {/* Grand écran : « Accueil » ouvre un sous-menu avec les sections de la page.
+                {/* Grand écran : « Accueil » est un lien vers la page d'accueil.
+                    Le sous-menu s'ouvre au survol de la souris (group-hover) ou quand un lien
+                    reçoit le focus au clavier (group-focus-within) : tout se fait en CSS,
+                    aucun état React n'est nécessaire.
                     relative : le sous-menu (absolute) se positionne par rapport à ce bloc. */}
-                <div className="relative hidden md:block">
-                    <button
-                        type="button"
-                        onClick={toggleSubmenu}
-                        aria-expanded={submenuOpen}
-                        aria-controls="sous-menu-accueil"
+                <div className="group relative hidden md:block">
+                    <Link
+                        to="/"
+                        onClick={goHome}
                         className={`flex items-center gap-1 ${linkClasses}`}
                     >
                         Accueil
                         {/* La flèche se retourne quand le sous-menu est ouvert */}
-                        <ChevronDownIcon
-                            className={`size-4 transition motion-reduce:transition-none ${submenuOpen ? 'rotate-180' : ''}`}
-                        />
-                    </button>
+                        <ChevronDownIcon className="size-4 transition group-focus-within:rotate-180 group-hover:rotate-180 motion-reduce:transition-none" />
+                    </Link>
 
-                    {submenuOpen && (
-                        <ul
-                            id="sous-menu-accueil"
-                            className="absolute top-full left-0 mt-2 flex min-w-48 flex-col gap-1 rounded-lg border border-line bg-card p-2 shadow-lg"
-                        >
+                    {/* pt-2 (et non mt-2) : l'espace entre « Accueil » et la carte fait partie de
+                        la zone survolée, donc le menu ne se ferme pas quand la souris descend */}
+                    <div className="absolute top-full left-0 hidden pt-2 group-focus-within:block group-hover:block">
+                        <ul className="flex min-w-48 flex-col gap-1 rounded-lg border border-line bg-card p-2 shadow-lg">
                             {NAV_LINKS.map((link) => (
                                 <li key={link.href}>
-                                    {/* Un clic sur une section referme le sous-menu */}
-                                    <a
-                                        href={link.href}
-                                        onClick={closeSubmenu}
-                                        className={`block ${linkClasses}`}
-                                    >
+                                    <a href={link.href} className={`block ${linkClasses}`}>
                                         {link.label}
                                     </a>
                                 </li>
                             ))}
                         </ul>
-                    )}
+                    </div>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -127,9 +118,10 @@ function Navbar() {
                     id="menu-mobile"
                     className="absolute inset-x-0 top-full border-b border-line bg-page px-4 py-3 shadow-lg md:hidden"
                 >
-                    <p className="px-3 py-2 text-xs font-semibold tracking-wide text-muted uppercase">
+                    {/* « Accueil » : lien vers la page d'accueil, ses sections listées dessous */}
+                    <Link to="/" onClick={goHome} className={`block ${linkClasses}`}>
                         Accueil
-                    </p>
+                    </Link>
                     <ul className="flex flex-col gap-1 pl-3">
                         {NAV_LINKS.map((link) => (
                             <li key={link.href}>
