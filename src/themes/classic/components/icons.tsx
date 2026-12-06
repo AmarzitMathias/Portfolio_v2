@@ -69,4 +69,12 @@ function CloseIcon({ className }: IconProps) {
     )
 }
 
-export { GitHubIcon, LinkedInIcon, SunIcon, MoonIcon, MenuIcon, CloseIcon }
+function ChevronDownIcon({ className }: IconProps) {
+    return (
+        <svg {...strokeProps} className={className}>
+            <path d="m6 9 6 6 6-6" />
+        </svg>
+    )
+}
+
+export { GitHubIcon, LinkedInIcon, SunIcon, MoonIcon, MenuIcon, CloseIcon, ChevronDownIcon }
