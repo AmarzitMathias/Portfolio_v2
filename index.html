@@ -5,6 +5,24 @@
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Portfolio-v2</title>
+        <script>
+            {
+                //On récupère le thème stocké dans le localStorage
+                const theme = localStorage.getItem('theme')
+                // S'il y a le thème dark dans le localStorage, on applique le thème dark
+                //Si non, on applique le thème en fonction du système de l'utilisateur
+                if (theme) {
+                    if (theme === 'dark') {
+                        document.documentElement.classList.add('dark')
+                    }
+                } else {
+                    //Sinon, on applique le thème en fonction du système de l'utilisateur
+                    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                        document.documentElement.classList.add('dark')
+                    }
+                }
+            }
+        </script>
     </head>
     <body>
         <div id="root"></div>

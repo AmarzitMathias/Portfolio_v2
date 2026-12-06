@@ -14,6 +14,7 @@ export const SKILL_CATEGORIES = [
     'Design',
     'Other',
     'Tools',
+    'Architecture',
 ] as const
 type SkillCategory = (typeof SKILL_CATEGORIES)[number]
 interface Skill {
