@@ -4,11 +4,12 @@ import { ChevronDownIcon, CloseIcon, MenuIcon } from './icons'
 import ThemeToggle from './ThemeToggle'
 import { useState } from 'react'
 
-// Liens d'ancrage vers les sections de l'accueil (les id sont posés sur chaque <section>)
+// Liens vers les sections de l'accueil (les id sont posés sur chaque <section>).
+// « / » devant l'ancre : depuis une page projet, le lien ramène d'abord sur l'accueil.
 const NAV_LINKS = [
-    { href: '#presentation', label: 'Présentation' },
-    { href: '#competences', label: 'Compétences' },
-    { href: '#projets', label: 'Projets' },
+    { to: '/#presentation', label: 'Présentation' },
+    { to: '/#competences', label: 'Compétences' },
+    { to: '/#projets', label: 'Projets' },
 ]
 
 const initials = presentation.name
@@ -21,6 +22,7 @@ const linkClasses =
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false)
+    const [submenuClosed, setSubmenuClosed] = useState(false)
 
     // Permet d'ouvrir ou de fermer le menu mobile (au clic sur le bouton hamburger)
     function toggleMenu() {
@@ -32,11 +34,14 @@ function Navbar() {
         setMenuOpen(false)
     }
 
-    // Si clique sur Accueil: Ferme le menu mobile et remonte en haut de la page
-    // Sinon, le menu reste ouvert et si même page alors on ne remonte pas en haut de la page
-    function goHome() {
-        closeMenu()
-        window.scrollTo({ top: 0 })
+    // Permet de fermer le sous-menu (au clic sur un lien)
+    function closeSubmenu(event: React.MouseEvent<HTMLAnchorElement>) {
+        setSubmenuClosed(true)
+        event.currentTarget.blur() // retire le focus du lien, sinon le sous-menu reste ouvert après clic de souris
+    }
+
+    function reopenSubmenu() {
+        setSubmenuClosed(false)
     }
 
     return (
@@ -44,23 +49,29 @@ function Navbar() {
         // Fond légèrement transparent + flou pour laisser deviner le contenu qui passe dessous.
         <header className="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur">
             <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-                <a
-                    href="#presentation"
+                <Link
+                    to="/#presentation"
                     className="text-xl font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-text"
                     aria-label="Retour en haut de la page"
                 >
                     {initials}
-                </a>
+                </Link>
 
                 {/* Grand écran : « Accueil » est un lien vers la page d'accueil.
                     Le sous-menu s'ouvre au survol de la souris (group-hover) ou quand un lien
-                    reçoit le focus au clavier (group-focus-within) : tout se fait en CSS,
-                    aucun état React n'est nécessaire.
+                    reçoit le focus au clavier (group-focus-within), en CSS. Un petit état
+                    React sert seulement à le refermer après un clic.
                     relative : le sous-menu (absolute) se positionne par rapport à ce bloc. */}
-                <div className="group relative hidden md:block">
+                {/* onMouseLeave / onFocus : le sous-menu fermé par un clic redevient disponible
+                    quand la souris quitte la zone, ou quand on y revient au clavier */}
+                <div
+                    className="group relative hidden md:block"
+                    onMouseLeave={reopenSubmenu}
+                    onFocus={reopenSubmenu}
+                >
                     <Link
                         to="/"
-                        onClick={goHome}
+                        onClick={closeSubmenu}
                         className={`flex items-center gap-1 ${linkClasses}`}
                     >
                         Accueil
@@ -70,13 +81,21 @@ function Navbar() {
 
                     {/* pt-2 (et non mt-2) : l'espace entre « Accueil » et la carte fait partie de
                         la zone survolée, donc le menu ne se ferme pas quand la souris descend */}
-                    <div className="absolute top-full left-0 hidden pt-2 group-focus-within:block group-hover:block">
+                    {/* hidden! (« ! » = prioritaire) : après un clic sur une section, on force la
+                        fermeture, même si la souris est encore dessus */}
+                    <div
+                        className={`absolute top-full left-0 hidden pt-2 group-focus-within:block group-hover:block ${submenuClosed ? 'hidden!' : ''}`}
+                    >
                         <ul className="flex min-w-48 flex-col gap-1 rounded-lg border border-line bg-card p-2 shadow-lg">
                             {NAV_LINKS.map((link) => (
-                                <li key={link.href}>
-                                    <a href={link.href} className={`block ${linkClasses}`}>
+                                <li key={link.to}>
+                                    <Link
+                                        to={link.to}
+                                        onClick={closeSubmenu}
+                                        className={`block ${linkClasses}`}
+                                    >
                                         {link.label}
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -119,20 +138,20 @@ function Navbar() {
                     className="absolute inset-x-0 top-full border-b border-line bg-page px-4 py-3 shadow-lg md:hidden"
                 >
                     {/* « Accueil » : lien vers la page d'accueil, ses sections listées dessous */}
-                    <Link to="/" onClick={goHome} className={`block ${linkClasses}`}>
+                    <Link to="/" onClick={closeMenu} className={`block ${linkClasses}`}>
                         Accueil
                     </Link>
                     <ul className="flex flex-col gap-1 pl-3">
                         {NAV_LINKS.map((link) => (
-                            <li key={link.href}>
+                            <li key={link.to}>
                                 {/* Un clic sur un lien referme le menu */}
-                                <a
-                                    href={link.href}
+                                <Link
+                                    to={link.to}
                                     onClick={closeMenu}
                                     className={`block ${linkClasses}`}
                                 >
                                     {link.label}
-                                </a>
+                                </Link>
                             </li>
                         ))}
                     </ul>
