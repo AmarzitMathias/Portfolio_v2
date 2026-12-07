@@ -4,12 +4,8 @@ import type { SkillCardKey, SkillGroup } from './SkillCard'
 import { skills } from '../../../data'
 import SkillCard from './SkillCard'
 import SectionTitle from './SectionTitle'
+import { SKILL_CARDS, CARDS } from '../skillCardCategories'
 
-const SKILL_CARDS: Record<SkillCardKey, SkillCategory[]> = {
-    Frontend: ['Frontend', 'Design'],
-    Backend: ['Backend', 'Database', 'DevOps', 'Architecture'],
-    Tools: ['Other', 'Tools'],
-}
 const CARD_TITLES: Record<SkillCardKey, string> = {
     Frontend: 'Frontend',
     Backend: 'Backend & base de données',
@@ -36,8 +32,6 @@ function getCardGroups(card: SkillCardKey): SkillGroup[] {
         }))
         .filter((group) => group.skills.length > 0) // Exclude empty groups
 }
-
-const CARDS: SkillCardKey[] = ['Frontend', 'Backend', 'Tools']
 
 function SkillsSection() {
     return (
