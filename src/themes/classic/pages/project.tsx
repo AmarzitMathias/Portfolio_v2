@@ -3,7 +3,7 @@ import { getProjectById } from '../../../data'
 import type { SkillCardKey } from '../components/SkillCard'
 import { GitHubIcon } from '../components/icons'
 import Classic404 from './404'
-import { CARDS, getSkillCard } from '../skillCardCategories'
+import { CARD_LABELS, CARDS, getSkillCard } from '../skillCardCategories'
 
 // Couleurs des pastilles, une par carte de compétences (mêmes couleurs que sur l'accueil).
 // Classes écrites en entier : Tailwind ne génère que celles qu'il trouve telles quelles.
@@ -21,12 +21,6 @@ const DOT_CLASSES: Record<SkillCardKey, string> = {
     Frontend: 'bg-frontend',
     Backend: 'bg-backend',
     Tools: 'bg-tools',
-}
-
-const LEGEND_LABELS: Record<SkillCardKey, string> = {
-    Frontend: 'Frontend',
-    Backend: 'Backend',
-    Tools: 'Outils',
 }
 
 // Liens externes : nouvel onglet + rel pour la sécurité
@@ -111,7 +105,7 @@ function Project() {
                                         aria-hidden="true"
                                         className={`size-2.5 rounded-full ${DOT_CLASSES[card]}`}
                                     />
-                                    {LEGEND_LABELS[card]}
+                                    {CARD_LABELS[card]}
                                 </li>
                             ))}
                         </ul>

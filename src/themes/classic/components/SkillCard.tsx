@@ -1,4 +1,5 @@
 import type { Skill } from '../../../types/portfolio'
+import { CARD_LABELS } from '../skillCardCategories'
 
 // Les 3 cartes affichées par la section Compétences
 type SkillCardKey = 'Frontend' | 'Backend' | 'Tools'
@@ -57,7 +58,7 @@ function SkillCard({ card, title, groups }: SkillCardProps) {
                 <span
                     className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-bold ${BADGE_CLASSES[card]}`}
                 >
-                    {card}
+                    {CARD_LABELS[card]}
                 </span>
             </div>
 
