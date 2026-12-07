@@ -10,6 +10,12 @@ export const SKILL_CARDS: Record<SkillCardKey, SkillCategory[]> = {
     Tools: ['Other', 'Tools'],
 }
 
+export const CARD_LABELS: Record<SkillCardKey, string> = {
+    Frontend: 'Frontend',
+    Backend: 'Backend',
+    Tools: 'Outils',
+}
+
 // Pour l'accueil : ordre d'affichage des cartes dans la section Compétences
 // Pour les détails d'un projet : permet de savoir les couleurs à utiliser pour les pastilles de compétences (voir SkillCard.tsx)
 export const CARDS: SkillCardKey[] = ['Frontend', 'Backend', 'Tools']
