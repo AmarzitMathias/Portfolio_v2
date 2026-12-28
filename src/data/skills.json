@@ -32,12 +32,12 @@
     {
         "name": "PostgreSQL",
         "category": "Database",
-        "icon": "/images/skills/Postgresql-logo.png"
+        "icon": "/images/skills/Postgresql-logo.webp"
     },
     {
         "name": "Insomnia",
         "category": "Tools",
-        "icon": "/images/skills/insomnia-logo.png"
+        "icon": "/images/skills/insomnia-logo.webp"
     },
     {
         "name": "API Rest",
@@ -47,7 +47,7 @@
     {
         "name": "Visual Studio Code",
         "category": "Tools",
-        "icon": "/images/skills/Visual_Studio_Code_logo.png"
+        "icon": "/images/skills/Visual_Studio_Code_logo.webp"
     },
     {
         "name": "TypeScript",
@@ -62,7 +62,7 @@
     {
         "name": "ViteJS",
         "category": "Tools",
-        "icon": "/images/skills/vite-logo.png"
+        "icon": "/images/skills/vite-logo.webp"
     },
     {
         "name": "Axios",

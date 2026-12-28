@@ -12,11 +12,11 @@
         "skills": [
             "React",
             "Python (Django)",
-            "Tailwind CSS",
+            "Stripe",
             "ViteJS",
+            "Tailwind CSS",
             "Insomnia",
-            "Axios",
-            "Stripe"
+            "Axios"
         ]
     },
     {
@@ -32,12 +32,12 @@
         "skills": [
             "React",
             "TypeScript",
-            "Tailwind CSS",
-            "ViteJS",
             "NodeJS",
             "ExpressJS",
             "PostgreSQL",
-            "Sequelize"
+            "Sequelize",
+            "ViteJS",
+            "Tailwind CSS"
         ]
     },
     {
