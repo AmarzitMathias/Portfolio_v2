@@ -1,5 +1,6 @@
 interface Presentation {
     name: string
+    avatar: string // URL or path to the avatar image
     title: string
     needJob: string
     description: string

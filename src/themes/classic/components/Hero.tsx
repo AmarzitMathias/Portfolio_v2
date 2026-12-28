@@ -1,12 +1,6 @@
 import { presentation } from '../../../data'
 import { GitHubIcon, LinkedInIcon } from './icons'
 
-// Initiales affichées dans le cercle en attendant l'avatar (« Amarzit Mathias » → « AM »)
-const initials = presentation.name
-    .split(' ')
-    .map((word) => word[0])
-    .join('')
-
 // Liens externes : nouvel onglet + rel pour la sécurité
 const externalLink = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -16,15 +10,16 @@ function Hero() {
             id="presentation"
             className="flex flex-col items-center justify-center gap-8 py-8 md:flex-row md:gap-12 md:py-12"
         >
-            {/* Placeholder de l'avatar (cercle), à gauche sur grand écran, au-dessus sur mobile.
-                À remplacer par <img className="… rounded-full object-cover" /> quand le dessin
-                sera ajouté (champ `avatar` dans presentation.json). */}
-            <div
-                aria-hidden="true"
-                className="grid size-40 shrink-0 place-items-center rounded-full border border-line bg-chip text-4xl font-extrabold text-muted md:size-56 md:text-5xl"
-            >
-                {initials}
-            </div>
+            {/* Avatar (cercle), à gauche sur grand écran, au-dessus sur mobile.
+                160 px sur tous les écrans : c'est la taille réelle de l'image (pas d'agrandissement flou).
+                alt vide : le nom est écrit juste à côté, dans le titre. */}
+            <img
+                src={presentation.avatar}
+                alt=""
+                width={160}
+                height={160}
+                className="size-40 shrink-0 rounded-full border border-line bg-chip object-cover"
+            />
 
             <div className="flex max-w-2xl flex-col gap-4 text-center md:text-left">
                 <div className="flex flex-col gap-1">
