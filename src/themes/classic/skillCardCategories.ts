@@ -22,12 +22,10 @@ export const CARDS: SkillCardKey[] = ['Frontend', 'Backend', 'Tools']
 
 // Retourne la carte correspondant à une compétence donnée (ex. "Sequelize" → "Backend").
 function getSkillCard(skillName: string): SkillCardKey | undefined {
-    // On cherche la compétence dans la liste des compétences
     const skill = skills.find((s) => s.name === skillName)
     if (!skill) {
         return undefined
     }
-    // On cherche la carte qui contient la catégorie de cette compétence
     return CARDS.find((card) => SKILL_CARDS[card].includes(skill.category))
 }
 

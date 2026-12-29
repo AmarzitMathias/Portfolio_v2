@@ -4,7 +4,7 @@ interface Presentation {
     title: string
     needJob: string
     description: string
-    links: { github: string; linkedin: string; cv: string } // URLs to the presentation
+    links: { github: string; linkedin: string; cv: string; source: string }
 }
 
 export const SKILL_CATEGORIES = [
@@ -28,10 +28,10 @@ interface Project {
     title: string
     id: string
     description: string
-    detailedDescription: string // Detailed description of the project
+    detailedDescription: string
     image: string // URL or path to the project image
-    links: { website: string | null; github: string | null } // URLs to the project
-    skills: string[] // Skills used in the project
+    links: { website: string | null; github: string | null }
+    skills: string[]
 }
 
 export type { Skill, Project, SkillCategory, Presentation }

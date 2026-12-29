@@ -9,8 +9,6 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, visibleSkills, hiddenCount }: ProjectCardProps) {
     return (
-        // Toute la card est un lien vers la page du projet.
-        // `group` permet aux éléments intérieurs de réagir au survol de la card (group-hover:…).
         <Link
             to={`/project/${project.id}`}
             className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition duration-300 hover:-translate-y-1 hover:border-muted hover:shadow-[0_12px_24px_-12px_rgb(0_0_0_/_0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text motion-reduce:transition-none motion-reduce:hover:translate-y-0"

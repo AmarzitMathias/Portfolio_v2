@@ -10,9 +10,7 @@ function Hero() {
             id="presentation"
             className="flex flex-col items-center justify-center gap-8 py-8 md:flex-row md:gap-12 md:py-12"
         >
-            {/* Avatar (cercle), à gauche sur grand écran, au-dessus sur mobile.
-                160 px sur tous les écrans : c'est la taille réelle de l'image (pas d'agrandissement flou).
-                alt vide : le nom est écrit juste à côté, dans le titre. */}
+            {/* 160 px partout : taille réelle de l'image (agrandie, elle serait floue) */}
             <img
                 src={presentation.avatar}
                 alt=""
@@ -31,7 +29,6 @@ function Hero() {
                 <p className="text-muted">{presentation.description}</p>
 
                 <div className="flex flex-wrap justify-center gap-3 md:justify-start">
-                    {/* Action principale : le CV, en bouton plein */}
                     <a
                         href={presentation.links.cv}
                         {...externalLink}
