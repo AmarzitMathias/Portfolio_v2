@@ -39,7 +39,6 @@
     --color-tools-soft: #33215e;
 }
 
-/* Fond et texte de base de toute la page */
 body {
     background-color: var(--color-page);
     color: var(--color-text);

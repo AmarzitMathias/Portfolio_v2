@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { MoonIcon, SunIcon } from './icons'
 
-// Bouton clair / sombre.
 function ThemeToggle() {
     // On lit l'état initial du thème dans le DOM (la classe `dark` est sur <html> si le thème sombre est actif)
     const [isDark, setIsDark] = useState(document.documentElement.classList.contains('dark'))
 
     function toggleTheme() {
-        // On veut basculer le thème : si c'était sombre, on passe en clair, et inversement.
         const nextIsDark = !isDark
-        // On met à jour l'état, le DOM et le localStorage
         setIsDark(nextIsDark)
         document.documentElement.classList.toggle('dark', nextIsDark)
         localStorage.setItem('theme', nextIsDark ? 'dark' : 'light')

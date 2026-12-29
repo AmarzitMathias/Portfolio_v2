@@ -30,7 +30,7 @@ function getCardGroups(card: SkillCardKey): SkillGroup[] {
             label: GROUP_LABELS[category],
             skills: skills.filter((skill) => skill.category === category),
         }))
-        .filter((group) => group.skills.length > 0) // Exclude empty groups
+        .filter((group) => group.skills.length > 0)
 }
 
 function SkillsSection() {
