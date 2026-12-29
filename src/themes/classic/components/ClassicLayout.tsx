@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Navbar from './Navbar'
+import Footer from './Footer'
 import { Outlet, useLocation } from 'react-router'
 
 function ClassicLayout() {
@@ -12,15 +13,19 @@ function ClassicLayout() {
                 element.scrollIntoView()
             }
         } else {
-            // Si pas d'ancre, on remonte en haut de la page
             window.scrollTo({ top: 0 })
         }
     }, [location])
     return (
-        <>
+        // Colonne sur toute la hauteur de l'écran : le contenu prend la place disponible,
+        // donc le pied de page reste en bas même sur une page courte (ex. 404)
+        <div className="flex min-h-dvh flex-col">
             <Navbar />
-            <Outlet />
-        </>
+            <div className="flex-1">
+                <Outlet />
+            </div>
+            <Footer />
+        </div>
     )
 }
 
